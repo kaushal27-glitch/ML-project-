@@ -78,113 +78,113 @@ Environment isolation
 📁 Repository Structure
 
 time-series-forecasting-pipeline/
-├── data/
-│   ├── raw/                          # Original datasets
-│   │   ├── electricity_demand.csv
-│   │   ├── stock_prices.csv
-│   │   └── weather_data.csv
-│   ├── processed/                    # Feature-engineered datasets
-│   │   ├── train.parquet
-│   │   ├── val.parquet
-│   │   └── test.parquet
-│   └── splits/                       # Train/val/test indices (temporal)
-│
-├── src/
-│   ├── __init__.py
-│   ├── config.py                     # Configuration management (paths, hyperparams)
-│   ├── data_loader.py                # Dataset I/O & preprocessing
-│   ├── feature_engineering.py        # Lag, rolling stats, seasonality
-│   ├── models/
-│   │   ├── __init__.py
-│   │   ├── arima_model.py            # ARIMA wrapper
-│   │   ├── prophet_model.py          # Prophet wrapper
-│   │   ├── xgboost_model.py          # XGBoost forecaster
-│   │   ├── lstm_model.py             # LSTM (PyTorch/TF)
-│   │   └── ensemble_model.py         # Voting/stacking ensemble
-│   ├── training/
-│   │   ├── __init__.py
-│   │   ├── hyperparameter_tuning.py  # GridSearchCV & Optuna
-│   │   ├── cross_validation.py       # Time series CV strategy
-│   │   └── train_pipeline.py         # End-to-end training script
-│   ├── evaluation/
-│   │   ├── __init__.py
-│   │   ├── metrics.py                # MAE, RMSE, MAPE, directional accuracy
-│   │   ├── model_comparison.py       # Side-by-side model analysis
-│   │   └── residual_analysis.py      # Residuals & error distribution
-│   ├── inference/
-│   │   ├── __init__.py
-│   │   ├── predictor.py              # Load & predict
-│   │   └── preprocessing.py          # Transform new data
-│   ├── monitoring/
-│   │   ├── __init__.py
-│   │   ├── dashboard.py              # Plotly/Streamlit dashboard
-│   │   ├── drift_detector.py         # Distribution shift detection
-│   │   └── alerts.py                 # Threshold-based alerts
-│   └── utils/
-│       ├── __init__.py
-│       ├── logger.py                 # Structured logging
-│       └── helpers.py                # Common utilities
-│
-├── api/
-│   ├── main.py                       # FastAPI app entry point
-│   ├── routes/
-│   │   ├── __init__.py
-│   │   ├── predict.py                # POST /predict
-│   │   ├── model_info.py             # GET /model-info
-│   │   ├── metrics.py                # GET /metrics
-│   │   └── health.py                 # GET /health
-│   ├── schemas.py                    # Pydantic request/response models
-│   └── middleware.py                 # Logging, CORS, error handling
-│
-├── notebooks/
-│   ├── 01_exploratory_analysis.ipynb         # EDA, stationarity tests
-│   ├── 02_feature_engineering.ipynb          # Feature creation & validation
-│   ├── 03_model_training.ipynb               # Train all models
-│   ├── 04_hyperparameter_tuning.ipynb        # GridSearch & Optuna
-│   └── 05_model_evaluation.ipynb             # Metrics, ensemble selection
-│
-├── tests/
-│   ├── __init__.py
-│   ├── test_feature_engineering.py   # Unit tests for features
-│   ├── test_models.py                # Model initialization & prediction
-│   ├── test_api.py                   # API endpoint tests
-│   └── test_preprocessing.py         # Data validation
-│
-├── models/                           # Trained model artifacts
-│   ├── arima_model.pkl
-│   ├── prophet_model.pkl
-│   ├── xgboost_model.pkl
-│   ├── lstm_model.h5
-│   ├── ensemble_model.pkl
-│   └── scaler.pkl                    # StandardScaler for normalization
-│
-├── logs/
-│   ├── training.log
-│   └── inference.log
-│
-├── docker/
-│   ├── Dockerfile                    # Multi-stage build
-│   ├── .dockerignore
-│   └── docker-compose.yml            # Local testing
-│
-├── scripts/
-│   ├── train.sh                      # Training automation
-│   ├── evaluate.sh                   # Evaluation automation
-│   ├── deploy.sh                     # Deployment to Render
-│   └── monitor.sh                    # Start monitoring dashboard
-│
-├── reports/
-│   ├── evaluation_report.md          # Model comparison & metrics
-│   ├── feature_importance.html       # XGBoost SHAP plots
-│   ├── residual_analysis.html        # Residual distributions
-│   └── cross_validation_results.json # CV fold scores
-│
-├── requirements.txt                  # Production dependencies
-├── requirements-dev.txt              # Development + testing
-├── pyproject.toml                    # Project metadata
-├── .gitignore
-├── LICENSE (MIT)
-└── README.md                         # This file
+  ├── data/
+  │   ├── raw/                          # Original datasets
+  │   │   ├── electricity_demand.csv
+  │   │   ├── stock_prices.csv
+  │   │   └── weather_data.csv  
+  │   ├── processed/                    # Feature-engineered datasets
+  │   │   ├── train.parquet
+  │   │   ├── val.parquet
+  │   │   └── test.parquet
+  │   └── splits/                       # Train/val/test indices (temporal)
+  │
+  ├── src/
+  │   ├── __init__.py
+  │   ├── config.py                     # Configuration management (paths, hyperparams)
+  │   ├── data_loader.py                # Dataset I/O & preprocessing
+  │   ├── feature_engineering.py        # Lag, rolling stats, seasonality
+  │   ├── models/
+  │   │   ├── __init__.py
+  │   │   ├── arima_model.py            # ARIMA wrapper
+  │   │   ├── prophet_model.py          # Prophet wrapper
+  │   │   ├── xgboost_model.py          # XGBoost forecaster
+  │   │   ├── lstm_model.py             # LSTM (PyTorch/TF)
+  │   │   └── ensemble_model.py         # Voting/stacking ensemble
+  │   ├── training/
+  │   │   ├── __init__.py
+  │   │   ├── hyperparameter_tuning.py  # GridSearchCV & Optuna
+  │   │   ├── cross_validation.py       # Time series CV strategy
+  │   │   └── train_pipeline.py         # End-to-end training script
+  │   ├── evaluation/
+  │   │   ├── __init__.py
+  │   │   ├── metrics.py                # MAE, RMSE, MAPE, directional accuracy
+  │   │   ├── model_comparison.py       # Side-by-side model analysis
+  │   │   └── residual_analysis.py      # Residuals & error distribution
+  │   ├── inference/
+  │   │   ├── __init__.py
+  │   │   ├── predictor.py              # Load & predict
+  │   │   └── preprocessing.py          # Transform new data
+  │   ├── monitoring/
+  │   │   ├── __init__.py
+  │   │   ├── dashboard.py              # Plotly/Streamlit dashboard
+  │   │   ├── drift_detector.py         # Distribution shift detection
+  │   │   └── alerts.py                 # Threshold-based alerts
+  │   └── utils/
+  │       ├── __init__.py
+  │       ├── logger.py                 # Structured logging
+  │       └── helpers.py                # Common utilities
+  │
+  ├── api/
+  │   ├── main.py                       # FastAPI app entry point
+  │   ├── routes/
+  │   │   ├── __init__.py
+  │   │   ├── predict.py                # POST /predict
+  │   │   ├── model_info.py             # GET /model-info
+  │   │   ├── metrics.py                # GET /metrics
+  │   │   └── health.py                 # GET /health
+  │   ├── schemas.py                    # Pydantic request/response models
+  │   └── middleware.py                 # Logging, CORS, error handling
+  │
+  ├── notebooks/
+  │   ├── 01_exploratory_analysis.ipynb         # EDA, stationarity tests
+  │   ├── 02_feature_engineering.ipynb          # Feature creation & validation
+  │   ├── 03_model_training.ipynb               # Train all models
+  │   ├── 04_hyperparameter_tuning.ipynb        # GridSearch & Optuna
+  │   └── 05_model_evaluation.ipynb             # Metrics, ensemble selection 
+  │
+  ├── tests/
+  │   ├── __init__.py
+  │   ├── test_feature_engineering.py   # Unit tests for features
+  │   ├── test_models.py                # Model initialization & prediction
+  │   ├── test_api.py                   # API endpoint tests
+  │   └── test_preprocessing.py         # Data validation
+  │
+  ├── models/                           # Trained model artifacts
+  │   ├── arima_model.pkl
+  │   ├── prophet_model.pkl
+  │   ├── xgboost_model.pkl
+  │   ├── lstm_model.h5
+  │   ├── ensemble_model.pkl
+  │   └── scaler.pkl                    # StandardScaler for normalization
+  │
+  ├── logs/
+  │   ├── training.log
+  │   └── inference.log
+  │
+  ├── docker/
+  │   ├── Dockerfile                    # Multi-stage build
+  │   ├── .dockerignore
+  │   └── docker-compose.yml            # Local testing
+  │
+  ├── scripts/
+  │   ├── train.sh                      # Training automation
+  │   ├── evaluate.sh                   # Evaluation automation
+  │   ├── deploy.sh                     # Deployment to Render
+  │   └── monitor.sh                    # Start monitoring dashboard
+  │
+  ├── reports/
+  │   ├── evaluation_report.md          # Model comparison & metrics
+  │   ├── feature_importance.html       # XGBoost SHAP plots
+  │   ├── residual_analysis.html        # Residual distributions
+  │   └── cross_validation_results.json # CV fold scores
+  │
+  ├── requirements.txt                  # Production dependencies
+  ├── requirements-dev.txt              # Development + testing
+  ├── pyproject.toml                    # Project metadata
+  ├── .gitignore
+  ├── LICENSE (MIT)
+  └── README.md                         # This file
 
 
 🚀 Quick Start
